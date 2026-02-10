@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kanmani 💘</title>
+  <style>
+    :root{
+      --bg1:#ffe4ec;
+      --bg2:#ff7aa2;
+      --card:#ffffffcc;
+      --text:#1b1b1b;
+      --yes:#22c55e;
+      --no:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(circle at 20% 10%, var(--bg1), var(--bg2));
+      overflow:hidden;
+      color:var(--text);
+    }
+    .card{
+      width:min(560px,92vw);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffff80;
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow: 0 20px 60px #00000020;
+      text-align:center;
+      position:relative;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:clamp(24px,3.4vw,38px);
+      line-height:1.1;
+    }
+    p{
+      margin:6px 0 18px 0;
+      font-size:16px;
+      opacity:.85;
+    }
+    .emoji{
+      font-size:52px;
+      margin:6px 0 14px 0;
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0) }
+      50%{ transform: translateY(-8px) }
+    }
+    .btnRow{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:6px;
+      position:relative;
+      padding-bottom:6px;
+      min-height:70px;
+    }
+    button{
+      border:none;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 10px 18px #00000018;
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: scale(.98) }
+    .yes{ background: var(--yes); color:white; }
+    .no{
+      background: var(--no);
+      color:white;
+      position:absolute;
+      left:50%;
+      transform: translateX(120px);
+      top:0;
+    }
+    .small{
+      font-size:12px;
+      opacity:.7;
+      margin-top:10px;
+      min-height:16px;
+    }
+    .hidden{ display:none; }
+
+    .meme{
+      margin-top:14px;
+      border-radius:18px;
+      padding:18px 14px;
+      background:#fff;
+      border:2px solid #00000010;
+      text-align:center;
+    }
+    .meme .top,.meme .bottom{
+      font-weight:1000;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      font-size:18px;
+    }
+    .meme .mid{
+      font-size:44px;
+      margin:12px 0;
+    }
+    .tag{
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#00000008;
+      font-weight:700;
+      font-size:13px;
+    }
+
+    .footerHearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius:24px;
+    }
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size:18px;
+      opacity:0;
+      animation: rise 2.6s ease-in forwards;
+      filter: drop-shadow(0 6px 10px #00000022);
+    }
+    @keyframes rise{
+      0%{ transform: translateY(0) scale(.8); opacity:0 }
+      10%{ opacity:1 }
+      100%{ transform: translateY(-340px) scale(1.2); opacity:0 }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="footerHearts" id="hearts"></div>
+
+    <!-- ASK SCREEN -->
+    <div id="askScreen">
+      <div class="emoji">💘</div>
+      <h1>My Kanmani… will you be my Valentine? 🥺👉👈</h1>
+      <p>Choose one. (The other one is… emotionally unavailable.)</p>
+
+      <div class="btnRow" id="btnRow">
+        <button class="yes" id="yesBtn">Yes 😘</button>
+        <button class="no" id="noBtn" aria-label="No">No 😏</button>
+      </div>
+
+      <div class="small" id="smallText">P.S. “No” button has cardio.</div>
+    </div>
+
+    <!-- YES SCREEN -->
+    <div id="yesScreen" class="hidden">
+      <div class="emoji">🥰</div>
+      <h1>AYYO YES-AA? 😭💖</h1>
+      <p>Officially: you + me = Valentine power couple.</p>
+
+      <div class="meme">
+        <div class="top">WHEN KANMANI SAYS “YES”</div>
+        <div class="mid">🎉💍💖</div>
+        <div class="bottom">ME: SERVER = HAPPY | HEART = FULL</div>
+        <div class="tag">Happy Valentine’s Day, Kanmani 💘</div>
+      </div>
+    </div>
+
+    <!-- MEME (NO-CHASE) SCREEN -->
+    <div id="memeScreen" class="hidden">
+      <div class="emoji">😂</div>
+      <h1>Okay okay… one meme and peace 😌</h1>
+      <p>But still… Happy Valentine’s Day, Kanmani 💘</p>
+
+      <div class="meme">
+        <div class="top">KANMANI TRYING TO PRESS “NO”</div>
+        <div class="mid">🏃‍♀️💨🔘</div>
+        <div class="bottom">“NO” BUTTON: ENNA THODATHA! 🚫😈</div>
+        <div class="tag">Plot twist: You’re my Valentine anyway 😌</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const btnRow = document.getElementById("btnRow");
+    const hearts = document.getElementById("hearts");
+
+    const askScreen  = document.getElementById("askScreen");
+    const yesScreen  = document.getElementById("yesScreen");
+    const memeScreen = document.getElementById("memeScreen");
+    const smallText  = document.getElementById("smallText");
+
+    let dodges = 0;
+    const MAX_DODGES_BEFORE_MEME = 9;
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function positionNoInitially(){
+      const rowRect = btnRow.getBoundingClientRect();
+      noBtn.style.left = (rowRect.width/2 + 72) + "px";
+      noBtn.style.top  = "0px";
+    }
+
+    function popHearts(count){
+      const emojis = ["💖","💘","💕","❤️","😍","🥰","✨"];
+      for(let i=0;i<count;i++){
+        const span = document.createElement("span");
+        span.className = "heart";
+        span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        span.style.left = Math.random()*100 + "%";
+        span.style.animationDelay = (Math.random()*0.35) + "s";
+        span.style.fontSize = (14 + Math.random()*20) + "px";
+        hearts.appendChild(span);
+        setTimeout(()=> span.remove(), 3200);
+      }
+    }
+
+    function moveNoButton(){
+      const rowRect = btnRow.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Allowed area inside row
+      const maxX = Math.max(0, rowRect.width - btnRect.width);
+      const maxY = Math.max(0, rowRect.height - btnRect.height);
+
+      // Random spot
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = clamp(x, 0, maxX) + "px";
+      noBtn.style.top  = clamp(y, 0, maxY) + "px";
+
+      dodges++;
+      popHearts(6);
+
+      if (dodges === 1) smallText.textContent = "No button: *activated sports mode* 🏃‍♀️💨";
+      if (dodges === 3) smallText.textContent = "Ayyoo you’re actually chasing 😭";
+      if (dodges === 5) smallText.textContent = "No button: ‘Nee romba try panra da…’ 😏";
+      if (dodges === 7) smallText.textContent = "Final boss unlocked: THE MEME 😈";
+      if (dodges >= MAX_DODGES_BEFORE_MEME){
+        showMemeEnding();
+      }
+    }
+
+    // Desktop + mobile support
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, {passive:false});
+    noBtn.addEventListener("focus", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      popHearts(18);
+      askScreen.classList.add("hidden");
+      memeScreen.classList.add("hidden");
+      yesScreen.classList.remove("hidden");
+    });
+
+    function showMemeEnding(){
+      askScreen.classList.add("hidden");
+      yesScreen.classList.add("hidden");
+      memeScreen.classList.remove("hidden");
+      popHearts(16);
+    }
+
+    window.addEventListener("load", positionNoInitially);
+    window.addEventListener("resize", positionNoInitially);
+  </script>
+</body>
+</html>
